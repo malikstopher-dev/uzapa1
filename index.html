@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UZAPA Construction & Electrical</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+    * { font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+
+    :root {
+      --orange: #F15A24;
+      --orange-dark: #d14e1a;
+      --dark: #0B1F3A;
+      --white: #FFFFFF;
+    }
+
+    .text-orange { color: #F15A24; }
+    .bg-orange { background-color: #F15A24; }
+    .bg-dark { background-color: #0B1F3A; }
+
+    .orange-btn {
+      background-color: #F15A24;
+      color: white;
+      transition: all 0.3s ease;
+    }
+    .orange-btn:hover {
+      background-color: #d14e1a;
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(241,90,36,0.4);
+    }
+
+
+    .section-dark {
+      background-color: #0B1F3A;
+      color: white;
+    }
+
+    .section-light {
+      background-color: white;
+      color: #0B1F3A;
+    }
+
+    .section-gray {
+      background-color: #f8f8f8;
+      color: #0B1F3A;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      border: 1px solid #eee;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(241,90,36,0.15);
+      border-color: #F15A24;
+    }
+
+    .service-card .icon-box {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, #F15A24, #f78a5a);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .service-card .icon-box i {
+      color: white;
+      font-size: 24px;
+    }
+
+    .project-card {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .project-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .project-card .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11,31,58,0.9) 0%, rgba(11,31,58,0.3) 50%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+
+    .project-card .overlay h3 {
+      color: white;
+      font-weight: 800;
+      font-size: 20px;
+    }
+
+    .project-card .overlay p {
+      color: rgba(255,255,255,0.8);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: all 0.3s ease;
+      z-index: 40;
+    }
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 30px rgba(37,211,102,0.5);
+    }
+
+    .contact-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.3s ease;
+      color: #1f2937;
+      background: white;
+    }
+    .contact-input:focus {
+      border-color: #F15A24;
+    }
+    .contact-input::placeholder {
+      color: #9ca3af;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+    .stat-item .number {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #F15A24;
+      line-height: 1;
+    }
+    .stat-item .label {
+      font-size: 14px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .footer-link:hover {
+      color: #F15A24;
+    }
+
+    .nav-link {
+      color: #0B1F3A;
+      position: relative;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    .nav-link:hover {
+      color: #F15A24;
+    }
+
+    .nav-link-white {
+      color: white;
+      position: relative;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    .nav-link-white:hover {
+      color: #F15A24;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #F15A24;
+      color: white;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+    .hero-cta:hover {
+      background: #d14e1a;
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(241,90,36,0.4);
+    }
+
+    .hero-cta-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      color: #0B1F3A;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 16px;
+      border: 2px solid #0B1F3A;
+      transition: all 0.3s ease;
+    }
+    .hero-cta-outline:hover {
+      background: #0B1F3A;
+      color: white;
+    }
+
+    .orange-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #F15A24, #f78a5a);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" class="fixed inset-0 bg-white/98 z-50 hidden flex-col items-center justify-center">
+  <button id="closeMenu" class="absolute top-6 right-6 text-3xl text-[#0B1F3A] hover:text-orange transition">&times;</button>
+  <nav class="flex flex-col items-center space-y-8 text-xl font-bold">
+    <a href="#home" class="text-[#0B1F3A] hover:text-orange transition" onclick="closeMobileMenu()">Accueil</a>
+    <a href="#services" class="text-[#0B1F3A] hover:text-orange transition" onclick="closeMobileMenu()">Services</a>
+    <a href="#projects" class="text-[#0B1F3A] hover:text-orange transition" onclick="closeMobileMenu()">Projets</a>
+    <a href="#about" class="text-[#0B1F3A] hover:text-orange transition" onclick="closeMobileMenu()">À Propos</a>
+    <a href="#contact" class="text-[#0B1F3A] hover:text-orange transition" onclick="closeMobileMenu()">Contact</a>
+    <a href="#contact" class="orange-btn px-8 py-3 rounded-full font-bold text-sm" onclick="closeMobileMenu()">Demander un devis</a>
+  </nav>
+</div>
+
+<!-- NAVBAR -->
+<header class="fixed w-full bg-white/95 backdrop-blur-md z-50 border-b border-gray-100 shadow-sm">
+  <div class="max-w-7xl mx-auto flex justify-between items-center px-4 md:px-8 py-4">
+    <a href="#home" class="flex items-center gap-3">
+      <img src="logo.jpeg" alt="UZAPA Logo" class="h-12 rounded-lg">
+      <div>
+        <span class="text-xl font-black text-[#0B1F3A]">UZAPA</span>
+        <span class="hidden md:block text-[10px] text-gray-400 tracking-widest uppercase leading-tight">Construction & Electrical</span>
+      </div>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="#home" class="nav-link text-sm">Accueil</a>
+      <a href="#services" class="nav-link text-sm">Services</a>
+      <a href="#projects" class="nav-link text-sm">Projets</a>
+      <a href="#about" class="nav-link text-sm">À Propos</a>
+      <a href="#contact" class="nav-link text-sm">Contact</a>
+      <a href="#contact" class="orange-btn px-6 py-2.5 rounded-full font-bold text-sm">Demander un devis</a>
+    </nav>
+
+    <button id="menuBtn" class="md:hidden text-[#0B1F3A]">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="orange-bar"></div>
+
+<!-- HERO -->
+<section id="home" class="min-h-screen relative flex items-center pt-8 overflow-hidden">
+  <!-- Video Background -->
+  <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover">
+    <source src="hero.mp4" type="video/mp4">
+  </video>
+  <div class="absolute inset-0 bg-gradient-to-r from-white/40 via-white/30 to-white/20"></div>
+  <div class="absolute inset-0 bg-[#0B1F3A]/20"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-8 flex flex-col lg:flex-row items-center gap-12 py-16">
+
+    <!-- Left Content -->
+    <div class="flex-1 text-center lg:text-left" data-aos="fade-right">
+      <div class="inline-block px-4 py-2 bg-orange/10 text-orange rounded-full text-sm font-bold mb-6">
+        Construction Company
+      </div>
+
+      <h1 class="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-tight mb-2">
+        BUILDING
+      </h1>
+      <h1 class="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-tight mb-2">
+        YOUR VISION
+      </h1>
+      <h1 class="text-4xl md:text-6xl lg:text-7xl font-black leading-tight mb-8">
+        <span class="text-orange">INTO</span> <span class="text-white">REALITY</span>
+      </h1>
+
+      <p class="text-white/90 text-base md:text-lg mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+        We Are The Professional Building & Construction Company That Will Help You Build And Create Your Vision.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+        <a href="#contact" class="hero-cta">
+          <i class="fas fa-phone"></i> Call Us Now
+        </a>
+        <a href="#projects" class="hero-cta-outline">
+          <i class="fas fa-images"></i> View Projects
+        </a>
+      </div>
+    </div>
+
+    <!-- Right - Logo Card -->
+    <div class="flex-1 relative" data-aos="fade-left">
+      <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-8 max-w-sm mx-auto" data-aos="fade-up" data-aos-delay="300">
+        <div class="flex items-center gap-4">
+          <img src="logo.jpeg" alt="UZAPA Logo" class="h-16 rounded-xl">
+          <div>
+            <div class="font-black text-2xl text-[#0B1F3A]">UZAPA</div>
+            <div class="text-xs text-gray-500 uppercase tracking-widest">Construction & Electrical</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<section class="bg-white py-12 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 md:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div class="stat-item" data-aos="fade-up">
+        <div class="number">05<span class="text-orange">+</span></div>
+        <div class="label">Experience</div>
+      </div>
+      <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+        <div class="number">500<span class="text-orange">+</span></div>
+        <div class="label">Projects</div>
+      </div>
+      <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+        <div class="number">300<span class="text-orange">+</span></div>
+        <div class="label">Clients</div>
+      </div>
+      <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+        <div class="number">15<span class="text-orange">+</span></div>
+        <div class="label">Team Members</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="py-24 section-gray">
+  <div class="max-w-7xl mx-auto px-4 md:px-8">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <div class="inline-block px-4 py-2 bg-orange/10 text-orange rounded-full text-sm font-bold mb-4">
+        What We Do
+      </div>
+      <h2 class="text-3xl md:text-5xl font-black text-[#0B1F3A] mb-4">Our Services</h2>
+      <p class="text-gray-500 max-w-xl mx-auto">Professional construction and electrical services to bring your vision to life</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <div data-aos="zoom-in" class="service-card p-8">
+        <div class="icon-box">
+          <i class="fas fa-building"></i>
+        </div>
+        <h3 class="font-bold text-xl mb-3 text-[#0B1F3A]">Construction</h3>
+        <p class="text-gray-500 leading-relaxed">Bâtiments résidentiels, commerciaux et industriels de qualité supérieure construits selon les normes les plus exigeantes.</p>
+      </div>
+
+      <div data-aos="zoom-in" data-aos-delay="100" class="service-card p-8">
+        <div class="icon-box">
+          <i class="fas fa-bolt"></i>
+        </div>
+        <h3 class="font-bold text-xl mb-3 text-[#0B1F3A]">Électricité</h3>
+        <p class="text-gray-500 leading-relaxed">Installations électriques modernes, sécurisées et conformes aux normes internationales pour tous types de bâtiments.</p>
+      </div>
+
+      <div data-aos="zoom-in" data-aos-delay="200" class="service-card p-8">
+        <div class="icon-box">
+          <i class="fas fa-solar-panel"></i>
+        </div>
+        <h3 class="font-bold text-xl mb-3 text-[#0B1F3A]">Énergie Solaire</h3>
+        <p class="text-gray-500 leading-relaxed">Solutions photovoltaïques durables et économiques pour tous vos besoins en énergie renouvelable.</p>
+      </div>
+
+      <div data-aos="zoom-in" class="service-card p-8">
+        <div class="icon-box">
+          <i class="fas fa-video"></i>
+        </div>
+        <h3 class="font-bold text-xl mb-3 text-[#0B1F3A]">CCTV & Sécurité</h3>
+        <p class="text-gray-500 leading-relaxed">Systèmes de vidéosurveillance et sécurité avancés pour protéger vos biens et votre personnel.</p>
+      </div>
+
+      <div data-aos="zoom-in" data-aos-delay="100" class="service-card p-8">
+        <div class="icon-box">
+          <i class="fas fa-network-wired"></i>
+        </div>
+        <h3 class="font-bold text-xl mb-3 text-[#0B1F3A]">Réseaux</h3>
+        <p class="text-gray-500 leading-relaxed">Infrastructure IT et télécommunications. Conception et déploiement de réseaux informatiques performants.</p>
+      </div>
+
+      <div data-aos="zoom-in" data-aos-delay="200" class="service-card p-8">
+        <div class="icon-box">
+          <i class="fas fa-paint-roller"></i>
+        </div>
+        <h3 class="font-bold text-xl mb-3 text-[#0B1F3A]">Finition</h3>
+        <p class="text-gray-500 leading-relaxed">Décoration intérieure et extérieure haut de gamme. Des finitions impeccables pour sublimer vos espaces.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="py-24 section-dark">
+  <div class="max-w-7xl mx-auto px-4 md:px-8">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <div class="inline-block px-4 py-2 bg-orange/20 text-orange rounded-full text-sm font-bold mb-4">
+        Our Portfolio
+      </div>
+      <h2 class="text-3xl md:text-5xl font-black text-white mb-4">Our Projects</h2>
+      <p class="text-gray-400 max-w-xl mx-auto">Discover our recent construction and electrical projects</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div data-aos="fade-up" class="project-card">
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab" alt="Commercial Building">
+        <div class="overlay">
+          <h3>Commercial Building</h3>
+          <p>Full construction of commercial complex</p>
+        </div>
+      </div>
+
+      <div data-aos="fade-up" data-aos-delay="100" class="project-card">
+        <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29" alt="Solar Installation">
+        <div class="overlay">
+          <h3>Solar Installation</h3>
+          <p>Photovoltaic system for industrial company</p>
+        </div>
+      </div>
+
+      <div data-aos="fade-up" data-aos-delay="200" class="project-card">
+        <img src="https://images.unsplash.com/photo-1494526585095-c41746248156" alt="Private Residence">
+        <div class="overlay">
+          <h3>Private Residence</h3>
+          <p>Luxury villa with integrated solar system</p>
+        </div>
+      </div>
+
+      <div data-aos="fade-up" class="project-card">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd" alt="School Complex">
+        <div class="overlay">
+          <h3>School Complex</h3>
+          <p>Construction and complete interior fit-out</p>
+        </div>
+      </div>
+
+      <div data-aos="fade-up" data-aos-delay="100" class="project-card">
+        <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc" alt="Electrical Installation">
+        <div class="overlay">
+          <h3>Electrical Installation</h3>
+          <p>Industrial 3-phase electrical system</p>
+        </div>
+      </div>
+
+      <div data-aos="fade-up" data-aos-delay="200" class="project-card">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64" alt="Hospital Center">
+        <div class="overlay">
+          <h3>Hospital Center</h3>
+          <p>Electrical and CCTV system installation</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 section-light">
+  <div class="max-w-7xl mx-auto px-4 md:px-8">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <div class="inline-block px-4 py-2 bg-orange/10 text-orange rounded-full text-sm font-bold mb-4">
+        About Us
+      </div>
+      <h2 class="text-3xl md:text-5xl font-black text-[#0B1F3A] mb-4">About UZAPA</h2>
+      <p class="text-gray-500 max-w-2xl mx-auto leading-relaxed">
+        UZAPA Construction & Electrical Projects SARL is a dynamic and innovative company based in the Democratic Republic of Congo, specialized in construction, electricity, solar energy and modern technological solutions.
+      </p>
+    </div>
+
+    <div class="flex flex-col lg:flex-row items-start gap-12">
+
+      <!-- Left Info -->
+      <div class="flex-1" data-aos="fade-right">
+        <div class="space-y-6 text-gray-600 leading-relaxed text-base">
+          <p>
+            Since our founding, we are committed to providing the highest quality services, combining technical expertise, technological innovation and commitment to excellence. Our team of qualified experts does everything possible to exceed our clients' expectations.
+          </p>
+          <p>
+            Our mission is to contribute to the infrastructural development of the DRC by offering sustainable, economical and environmentally friendly solutions. We believe that every project is an opportunity to create value for our clients and the community.
+          </p>
+        </div>
+
+        <!-- Mission / Vision / Values -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-10">
+          <div class="bg-orange/5 border-2 border-orange/20 rounded-2xl p-6 text-center" data-aos="fade-up">
+            <div class="w-12 h-12 bg-orange rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-bullseye text-white"></i>
+            </div>
+            <h4 class="font-bold text-[#0B1F3A] mb-2">Our Mission</h4>
+            <p class="text-gray-500 text-sm">Provide quality construction and energy solutions</p>
+          </div>
+          <div class="bg-orange/5 border-2 border-orange/20 rounded-2xl p-6 text-center" data-aos="fade-up" data-aos-delay="100">
+            <div class="w-12 h-12 bg-orange rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-eye text-white"></i>
+            </div>
+            <h4 class="font-bold text-[#0B1F3A] mb-2">Our Vision</h4>
+            <p class="text-gray-500 text-sm">Become the leader in DRC for construction & energy</p>
+          </div>
+          <div class="bg-orange/5 border-2 border-orange/20 rounded-2xl p-6 text-center" data-aos="fade-up" data-aos-delay="200">
+            <div class="w-12 h-12 bg-orange rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-heart text-white"></i>
+            </div>
+            <h4 class="font-bold text-[#0B1F3A] mb-2">Our Values</h4>
+            <p class="text-gray-500 text-sm">Excellence, Integrity, Innovation, Teamwork</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right - Logo Card -->
+      <div class="flex-1 flex justify-center" data-aos="fade-left">
+        <div class="bg-[#0B1F3A] rounded-3xl p-10 text-center w-full max-w-sm">
+          <img src="logo.jpeg" alt="UZAPA Logo" class="h-28 mx-auto mb-6 rounded-2xl">
+          <h3 class="font-black text-3xl text-white mb-2">UZAPA</h3>
+          <p class="text-gray-400 text-sm mb-8">Construction & Electrical Projects SARL</p>
+          <div class="space-y-3 text-left">
+            <div class="flex items-center gap-3 text-white text-sm">
+              <i class="fas fa-check-circle text-orange"></i> Experts certifiés
+            </div>
+            <div class="flex items-center gap-3 text-white text-sm">
+              <i class="fas fa-check-circle text-orange"></i> Équipement de pointe
+            </div>
+            <div class="flex items-center gap-3 text-white text-sm">
+              <i class="fas fa-check-circle text-orange"></i> Normes internationales
+            </div>
+            <div class="flex items-center gap-3 text-white text-sm">
+              <i class="fas fa-check-circle text-orange"></i> Garantie sur travaux
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="py-16 bg-orange">
+  <div class="max-w-4xl mx-auto px-4 text-center" data-aos="fade-up">
+    <h2 class="text-3xl md:text-4xl font-black text-white mb-4">Need a Free Quote?</h2>
+    <p class="text-white/80 mb-8 text-lg">Contact us now and get a personalized estimate for your project</p>
+    <a href="#contact" class="inline-block bg-white text-orange px-10 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition">
+      <i class="fas fa-phone mr-2"></i>Call Us: +243 976 100 263
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 section-gray">
+  <div class="max-w-7xl mx-auto px-4 md:px-8">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <div class="inline-block px-4 py-2 bg-orange/10 text-orange rounded-full text-sm font-bold mb-4">
+        Get In Touch
+      </div>
+      <h2 class="text-3xl md:text-5xl font-black text-[#0B1F3A] mb-4">Contact Us</h2>
+      <p class="text-gray-500 max-w-xl mx-auto">Ready to start your project? Contact us for a free quote with no obligation</p>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-12">
+
+      <!-- Left Info -->
+      <div class="lg:col-span-2 space-y-8" data-aos="fade-right">
+        <div class="flex items-start gap-5">
+          <div class="w-14 h-14 bg-orange/10 rounded-2xl flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-phone text-orange text-xl"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-[#0B1F3A] mb-1">Téléphone</h4>
+            <p class="text-gray-500">+243 976 100 263</p>
+            <p class="text-gray-500">+243 822 100 263</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-5">
+          <div class="w-14 h-14 bg-orange/10 rounded-2xl flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-envelope text-orange text-xl"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-[#0B1F3A] mb-1">Email</h4>
+            <p class="text-gray-500">info@uzapa.cd</p>
+            <p class="text-gray-500">contact@uzapa.cd</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-5">
+          <div class="w-14 h-14 bg-orange/10 rounded-2xl flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-map-marker-alt text-orange text-xl"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-[#0B1F3A] mb-1">Localisation</h4>
+            <p class="text-gray-500">Kinshasa, République Démocratique du Congo</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-5">
+          <div class="w-14 h-14 bg-orange/10 rounded-2xl flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-clock text-orange text-xl"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-[#0B1F3A] mb-1">Heures d'ouverture</h4>
+            <p class="text-gray-500">Lun - Ven: 8h00 - 18h00</p>
+            <p class="text-gray-500">Sam: 9h00 - 14h00</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 pt-4">
+          <a href="#" class="w-12 h-12 bg-[#0B1F3A] rounded-xl flex items-center justify-center text-white hover:bg-orange transition">
+            <i class="fab fa-facebook-f text-lg"></i>
+          </a>
+          <a href="#" class="w-12 h-12 bg-[#0B1F3A] rounded-xl flex items-center justify-center text-white hover:bg-orange transition">
+            <i class="fab fa-instagram text-lg"></i>
+          </a>
+          <a href="#" class="w-12 h-12 bg-[#0B1F3A] rounded-xl flex items-center justify-center text-white hover:bg-orange transition">
+            <i class="fab fa-linkedin-in text-lg"></i>
+          </a>
+          <a href="https://wa.me/243976100263" class="w-12 h-12 bg-[#0B1F3A] rounded-xl flex items-center justify-center text-white hover:bg-orange transition">
+            <i class="fab fa-whatsapp text-lg"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Form -->
+      <div class="lg:col-span-3" data-aos="fade-left">
+        <form class="bg-white rounded-3xl shadow-lg p-8 md:p-10 space-y-6" onsubmit="handleSubmit(event)">
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-semibold text-[#0B1F3A] mb-2">Nom complet</label>
+              <input type="text" id="name" placeholder="Entrez votre nom" class="contact-input" required>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-[#0B1F3A] mb-2">Email</label>
+              <input type="email" id="email" placeholder="votre@email.com" class="contact-input" required>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-[#0B1F3A] mb-2">Téléphone</label>
+            <input type="tel" id="phone" placeholder="+243 ..." class="contact-input">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-[#0B1F3A] mb-2">Service souhaité</label>
+            <select class="contact-input">
+              <option value="">Sélectionnez un service</option>
+              <option>Construction</option>
+              <option>Électricité</option>
+              <option>Énergie Solaire</option>
+              <option>CCTV & Sécurité</option>
+              <option>Réseaux</option>
+              <option>Finition</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-[#0B1F3A] mb-2">Message</label>
+            <textarea id="message" rows="5" placeholder="Décrivez votre projet..." class="contact-input resize-none" required></textarea>
+          </div>
+          <button type="submit" class="orange-btn w-full py-4 rounded-xl font-bold text-lg">
+            <i class="fas fa-paper-plane mr-2"></i>Envoyer la demande
+          </button>
+        </form>
+        <div id="successMsg" class="hidden mt-4 text-green-500 font-semibold text-center text-lg">
+          <i class="fas fa-check-circle mr-2"></i>Message envoyé avec succès !
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#0B1F3A] text-white">
+  <div class="max-w-7xl mx-auto px-4 md:px-8 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+
+      <!-- Logo & Info -->
+      <div class="lg:col-span-1">
+        <div class="flex items-center gap-3 mb-6">
+          <img src="logo.jpeg" alt="UZAPA Logo" class="h-14 rounded-xl">
+          <div>
+            <span class="text-xl font-black text-white">UZAPA</span>
+            <span class="block text-[10px] text-gray-400 uppercase tracking-wider">Construction & Electrical</span>
+          </div>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+          We Are The Professional Building & Construction Company That Will Help You Build And Create Your Vision.
+        </p>
+        <div class="flex gap-3">
+          <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-orange transition">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-orange transition">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-orange transition">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://wa.me/243976100263" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-orange transition">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h4 class="text-white font-bold mb-6 text-sm uppercase tracking-wider">Services</h4>
+        <ul class="space-y-3 text-gray-400 text-sm">
+          <li><a href="#services" class="footer-link hover:text-orange transition flex items-center gap-2"><i class="fas fa-chevron-right text-orange text-xs"></i>Construction</a></li>
+          <li><a href="#services" class="footer-link hover:text-orange transition flex items-center gap-2"><i class="fas fa-chevron-right text-orange text-xs"></i>Électricité</a></li>
+          <li><a href="#services" class="footer-link hover:text-orange transition flex items-center gap-2"><i class="fas fa-chevron-right text-orange text-xs"></i>Énergie Solaire</a></li>
+          <li><a href="#services" class="footer-link hover:text-orange transition flex items-center gap-2"><i class="fas fa-chevron-right text-orange text-xs"></i>CCTV & Sécurité</a></li>
+          <li><a href="#services" class="footer-link hover:text-orange transition flex items-center gap-2"><i class="fas fa-chevron-right text-orange text-xs"></i>Réseaux</a></li>
+          <li><a href="#services" class="footer-link hover:text-orange transition flex items-center gap-2"><i class="fas fa-chevron-right text-orange text-xs"></i>Finition</a></li>
+        </ul>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h4 class="text-white font-bold mb-6 text-sm uppercase tracking-wider">Liens</h4>
+        <ul class="space-y-3 text-gray-400 text-sm">
+          <li><a href="#home" class="footer-link hover:text-orange transition flex items-center gap-2"><i class="fas fa-chevron-right text-orange text-xs"></i>Accueil</a></li>
+          <li><a href="#services" class="footer-link hover:text-orange transition flex items-center gap-2"><i class="fas fa-chevron-right text-orange text-xs"></i>Services</a></li>
+          <li><a href="#projects" class="footer-link hover:text-orange transition flex items-center gap-2"><i class="fas fa-chevron-right text-orange text-xs"></i>Projets</a></li>
+          <li><a href="#about" class="footer-link hover:text-orange transition flex items-center gap-2"><i class="fas fa-chevron-right text-orange text-xs"></i>À Propos</a></li>
+          <li><a href="#contact" class="footer-link hover:text-orange transition flex items-center gap-2"><i class="fas fa-chevron-right text-orange text-xs"></i>Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="text-white font-bold mb-6 text-sm uppercase tracking-wider">Contact</h4>
+        <ul class="space-y-3 text-gray-400 text-sm">
+          <li class="flex items-start gap-3"><i class="fas fa-phone text-orange mt-1"></i>+243 976 100 263</li>
+          <li class="flex items-start gap-3"><i class="fas fa-envelope text-orange mt-1"></i>info@uzapa.cd</li>
+          <li class="flex items-start gap-3"><i class="fas fa-map-marker-alt text-orange mt-1"></i>Kinshasa, RDC</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="border-t border-white/10 pt-8 text-center text-gray-500 text-sm">
+      © 2026 UZAPA Construction & Electrical Projects SARL — Tous droits réservés. Website by <a href="https://www.stopher-malik.co.za" target="_blank" class="hover:text-orange transition underline">Stopher Malik</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP BUTTON -->
+<a href="https://wa.me/243976100263" target="_blank" class="whatsapp-btn">
+  <svg class="w-8 h-8" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- AOS SCRIPT -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 1000, once: true, offset: 100 });
+
+  // Mobile Menu
+  const menuBtn = document.getElementById('menuBtn');
+  const closeMenuBtn = document.getElementById('closeMenu');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.remove('hidden');
+    mobileMenu.classList.add('flex');
+  });
+
+  function closeMobileMenu() {
+    mobileMenu.classList.add('hidden');
+    mobileMenu.classList.remove('flex');
+  }
+
+  closeMenuBtn.addEventListener('click', closeMobileMenu);
+
+  // Contact Form → WhatsApp
+  function handleSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const phone = document.getElementById('phone').value;
+    const message = document.getElementById('message').value;
+    const text = `Bonjour, je m'appelle ${name}.%0A%0A${message}%0A%0AEmail: ${email}${phone ? '%0ATéléphone: ' + phone : ''}`;
+    window.open(`https://wa.me/243976100263?text=${text}`, '_blank');
+    document.getElementById('successMsg').classList.remove('hidden');
+    e.target.reset();
+  }
+</script>
+
+</body>
+</html>
